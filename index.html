@@ -1,0 +1,376 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sp-orange: #F15422;
+    --sp-blue: #2c7ef4;
+    --sp-dark-blue: #403dc6;
+    --sp-navy: #0d1b35;
+    --sp-light: #f7f8fc;
+  }
+  body { font-family: var(--font-sans); background: transparent; }
+
+  .slide { width: 100%; padding: 2.5rem 2rem; margin-bottom: 2px; position: relative; overflow: hidden; }
+  .slide-cover { background: var(--sp-navy); padding: 4rem 2.5rem 3.5rem; text-align: center; }
+  .cover-eyebrow { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; }
+  .cover-logo-row { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
+  .cover-logo { font-size: 20px; font-weight: 500; color: #fff; padding: 8px 20px; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; }
+  .cover-logo.orange { border-color: var(--sp-orange); color: var(--sp-orange); }
+  .cover-headline { font-size: 28px; font-weight: 500; color: #fff; line-height: 1.25; margin: 1.5rem 0 0.75rem; }
+  .cover-sub { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 480px; margin: 0 auto 2.5rem; }
+  .cover-meta { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .cover-pill { font-size: 12px; color: rgba(255,255,255,0.5); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 14px; }
+
+  .slide-white { background: #fff; border: 0.5px solid var(--color-border-tertiary); }
+  .slide-tinted { background: var(--sp-light); border: 0.5px solid var(--color-border-tertiary); }
+  .slide-blue { background: #1a3560; }
+
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sp-orange); margin-bottom: 0.5rem; }
+  .section-label.light { color: rgba(255,255,255,0.5); }
+  .slide-title { font-size: 22px; font-weight: 500; color: var(--sp-navy); line-height: 1.25; margin-bottom: 0.4rem; }
+  .slide-title.light { color: #fff; }
+  .slide-body { font-size: 14px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1.25rem; max-width: 580px; }
+  .slide-body.light { color: rgba(255,255,255,0.6); }
+
+  .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
+  .comp-card { border-radius: var(--border-radius-lg); padding: 1.25rem; border: 0.5px solid var(--color-border-tertiary); }
+  .comp-card.before { background: #fff8f6; border-color: rgba(241,84,34,0.2); }
+  .comp-card.after { background: #f0f5ff; border-color: rgba(44,126,244,0.25); }
+  .comp-head { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .comp-head.red { color: var(--sp-orange); }
+  .comp-head.blue { color: var(--sp-blue); }
+  .comp-item { font-size: 13px; color: var(--color-text-secondary); padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+  .comp-item:last-child { border-bottom: none; }
+  .comp-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  .value-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 1.25rem; }
+  .value-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+  .value-icon { font-size: 20px; color: var(--sp-blue); margin-bottom: 8px; }
+  .value-title { font-size: 14px; font-weight: 500; color: var(--sp-navy); margin-bottom: 4px; }
+  .value-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .roi-dark { background: var(--sp-navy); border-radius: var(--border-radius-lg); padding: 1.5rem; margin-top: 1.25rem; }
+  .roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .roi-num { font-size: 24px; font-weight: 500; color: #fff; margin-bottom: 3px; }
+  .roi-num.orange { color: var(--sp-orange); }
+  .roi-num.blue { color: #7bb8ff; }
+  .roi-num.green { color: #5cd4a0; }
+  .roi-desc { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 1rem; }
+  .stat-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+  .stat-card.accent-orange { border-left: 3px solid var(--sp-orange); }
+  .stat-card.accent-blue { border-left: 3px solid var(--sp-blue); }
+  .stat-card.accent-dark { border-left: 3px solid var(--sp-dark-blue); }
+  .stat-num { font-size: 26px; font-weight: 500; color: var(--sp-navy); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: var(--color-text-secondary); line-height: 1.4; }
+
+  .flow-row { display: flex; align-items: stretch; margin-top: 1.25rem; border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid var(--color-border-tertiary); }
+  .flow-step { flex: 1; padding: 1rem; text-align: center; background: #fff; position: relative; }
+  .flow-step:not(:last-child)::after { content: ''; position: absolute; right: -1px; top: 20%; height: 60%; width: 0.5px; background: var(--color-border-tertiary); }
+  .flow-num { width: 28px; height: 28px; border-radius: 50%; background: var(--sp-blue); color: #fff; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+  .flow-label { font-size: 12px; font-weight: 500; color: var(--sp-navy); margin-bottom: 4px; }
+  .flow-detail { font-size: 11px; color: var(--color-text-secondary); line-height: 1.4; }
+
+  .equity-bar-wrap { margin-top: 1.5rem; border-radius: var(--border-radius-lg); overflow: hidden; height: 52px; display: flex; }
+  .eq-seg { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px; }
+  .eq-label { font-size: 11px; font-weight: 500; color: #fff; }
+  .eq-pct { font-size: 16px; font-weight: 500; color: #fff; }
+  .eq-legend { display: flex; gap: 1.5rem; margin-top: 1rem; flex-wrap: wrap; }
+  .eq-dot { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  .timeline-wrap { margin-top: 1.5rem; position: relative; }
+  .timeline-track { display: flex; gap: 0; position: relative; }
+  .timeline-track::before { content: ''; position: absolute; top: 22px; left: 5%; right: 5%; height: 2px; background: var(--color-border-tertiary); z-index: 0; }
+  .tl-col { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
+  .tl-dot { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; border: 2px solid transparent; margin-bottom: 10px; position: relative; z-index: 2; }
+  .tl-dot.y1 { background: var(--sp-orange); color: #fff; border-color: var(--sp-orange); }
+  .tl-dot.y2 { background: var(--sp-blue); color: #fff; border-color: var(--sp-blue); }
+  .tl-dot.beyond { background: var(--sp-dark-blue); color: #fff; border-color: var(--sp-dark-blue); }
+  .tl-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; width: 90%; text-align: left; }
+  .tl-year { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .tl-year.orange { color: var(--sp-orange); }
+  .tl-year.blue { color: var(--sp-blue); }
+  .tl-year.dark { color: var(--sp-dark-blue); }
+  .tl-title { font-size: 13px; font-weight: 500; color: var(--sp-navy); margin-bottom: 6px; line-height: 1.3; }
+  .tl-item { font-size: 11px; color: var(--color-text-secondary); padding: 3px 0; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; gap: 6px; align-items: flex-start; line-height: 1.4; }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-dot-sm { width: 5px; height: 5px; border-radius: 50%; background: var(--color-border-tertiary); margin-top: 5px; flex-shrink: 0; }
+
+  .closing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 1.5rem; }
+  .closing-card { border-radius: var(--border-radius-lg); padding: 1.25rem; text-align: center; }
+  .closing-card.c1 { background: rgba(44,126,244,0.1); border: 0.5px solid rgba(44,126,244,0.25); }
+  .closing-card.c2 { background: rgba(241,84,34,0.08); border: 0.5px solid rgba(241,84,34,0.2); }
+  .closing-card.c3 { background: rgba(64,61,198,0.08); border: 0.5px solid rgba(64,61,198,0.2); }
+  .closing-num { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .closing-card.c1 .closing-num { color: var(--sp-blue); }
+  .closing-card.c2 .closing-num { color: var(--sp-orange); }
+  .closing-card.c3 .closing-num { color: var(--sp-dark-blue); }
+  .closing-text { font-size: 12px; color: var(--color-text-secondary); line-height: 1.4; }
+</style>
+
+<div>
+
+  <!-- COVER -->
+  <div class="slide slide-cover">
+    <p class="cover-eyebrow">Confidential Partnership Proposal &mdash; 2026</p>
+    <div class="cover-logo-row">
+      <span class="cover-logo orange">S&amp;P Development Group</span>
+      <span style="font-size:22px; color:rgba(255,255,255,0.25);"><i class="ti ti-transfer" aria-hidden="true"></i></span>
+      <span class="cover-logo">Ganmi Corporation</span>
+    </div>
+    <h1 class="cover-headline">A $300,000 Investment That Pays<br>for Itself Before Year&rsquo;s End</h1>
+    <p class="cover-sub">Exclusive access to a licensed, insured, and bonded general contracting operation &mdash; at direct cost, with equity ownership in the company doing the work.</p>
+    <div class="cover-meta">
+      <span class="cover-pill">Simple Agreement for Future Equity (SAFE)</span>
+      <span class="cover-pill">Samuel Love &amp; Percy Mendoza</span>
+      <span class="cover-pill">Eric Gan &mdash; Ganmi Corporation</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: PROBLEM -->
+  <div class="slide slide-white">
+    <p class="section-label">The problem this solves</p>
+    <h2 class="slide-title">What Ganmi faces without this partnership</h2>
+    <p class="slide-body">Every construction project without a dedicated GC partner means fragmented contractors, inflated markups, and lost revenue from delayed lease-ups.</p>
+    <div class="comparison-grid">
+      <div class="comp-card before">
+        <p class="comp-head red">Without S&amp;P</p>
+        <div class="comp-item"><i class="ti ti-x comp-icon" style="color:var(--sp-orange)"></i><span>Traditional GC profit markup of 15&ndash;25% on top of all hard costs</span></div>
+        <div class="comp-item"><i class="ti ti-x comp-icon" style="color:var(--sp-orange)"></i><span>One-month jobs stretching to three months &mdash; no single point of accountability</span></div>
+        <div class="comp-item"><i class="ti ti-x comp-icon" style="color:var(--sp-orange)"></i><span>Multiple contractors to vet, manage, schedule, and pay</span></div>
+        <div class="comp-item"><i class="ti ti-x comp-icon" style="color:var(--sp-orange)"></i><span>Delayed build-outs mean delayed leasing and lost rental income</span></div>
+        <div class="comp-item"><i class="ti ti-x comp-icon" style="color:var(--sp-orange)"></i><span>No equity stake in the GC executing your projects</span></div>
+      </div>
+      <div class="comp-card after">
+        <p class="comp-head blue">With S&amp;P</p>
+        <div class="comp-item"><i class="ti ti-check comp-icon" style="color:var(--sp-blue)"></i><span>3% markup on hard costs only &mdash; covering essential operations, no profit extraction</span></div>
+        <div class="comp-item"><i class="ti ti-check comp-icon" style="color:var(--sp-blue)"></i><span>Turnkey execution by a dedicated team &mdash; accountability at every stage</span></div>
+        <div class="comp-item"><i class="ti ti-check comp-icon" style="color:var(--sp-blue)"></i><span>One point of contact for all Ganmi construction needs</span></div>
+        <div class="comp-item"><i class="ti ti-check comp-icon" style="color:var(--sp-blue)"></i><span>Faster completions = spaces leased sooner = revenue starts earlier</span></div>
+        <div class="comp-item"><i class="ti ti-check comp-icon" style="color:var(--sp-blue)"></i><span>49% equity in S&amp;P &mdash; the company doing your work is the company you own</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: WHAT GANMI BUYS -->
+  <div class="slide slide-tinted">
+    <p class="section-label">The $300K investment</p>
+    <h2 class="slide-title">What Ganmi is actually buying</h2>
+    <p class="slide-body">This is not a project fee. It&rsquo;s an annual retainer that secures exclusive, always-on availability of a fully staffed, licensed, and insured GC company &mdash; handling every Ganmi construction project, without exception.</p>
+    <div class="value-grid">
+      <div class="value-card">
+        <i class="ti ti-building-skyscraper value-icon" aria-hidden="true"></i>
+        <p class="value-title">Licensed &amp; bonded GC on exclusive retainer</p>
+        <p class="value-desc">CSLB General-B License No. 1151692. Full GL insurance, workers&rsquo; comp, and bonding. Every Ganmi project goes through S&amp;P &mdash; no exceptions, no competing priorities.</p>
+      </div>
+      <div class="value-card">
+        <i class="ti ti-clock-bolt value-icon" aria-hidden="true"></i>
+        <p class="value-title">Speed to lease &mdash; the real ROI</p>
+        <p class="value-desc">Faster build-outs mean spaces are leased weeks or months sooner. The rental revenue recovered from that acceleration alone can exceed the entire $300K investment.</p>
+      </div>
+      <div class="value-card">
+        <i class="ti ti-user-star value-icon" aria-hidden="true"></i>
+        <p class="value-title">CEO + Chief Executive Contractor</p>
+        <p class="value-desc">Samuel Love manages operations and investor relations. Percy Mendoza leads every field execution. Both fully dedicated to Ganmi&rsquo;s project pipeline.</p>
+      </div>
+      <div class="value-card">
+        <i class="ti ti-receipt value-icon" aria-hidden="true"></i>
+        <p class="value-title">One point of contact for construction needs</p>
+        <p class="value-desc">Ganmi receives invoices only as projects are completed, with the 3% hard cost markup already included &mdash; for ease, convenience, and full cost transparency.</p>
+      </div>
+      <div class="value-card">
+        <i class="ti ti-chart-line value-icon" style="color:var(--sp-dark-blue);" aria-hidden="true"></i>
+        <p class="value-title">49% equity in S&amp;P</p>
+        <p class="value-desc">Every project Ganmi funds grows S&amp;P&rsquo;s value. Ganmi owns 49% of that value. The more work that runs through S&amp;P, the more Ganmi&rsquo;s equity stake is worth.</p>
+      </div>
+      <div class="value-card">
+        <i class="ti ti-cpu value-icon" style="color:var(--sp-dark-blue);" aria-hidden="true"></i>
+        <p class="value-title">AI-powered execution</p>
+        <p class="value-desc">Cerqa AI drives faster estimates, first-turn permit submissions, and cost-optimized floor plans. Fewer delays, fewer correction cycles, faster certificates of occupancy.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: ROI -->
+  <div class="slide slide-white">
+    <p class="section-label">ROI math</p>
+    <h2 class="slide-title">The $300K pays for itself &mdash; many times over</h2>
+    <p class="slide-body">The savings come from two sources: hard cost markup that is a fraction of what a traditional GC charges, and lease revenue that starts flowing weeks or months earlier because projects finish faster.</p>
+    <div class="roi-dark">
+      <div class="roi-grid">
+        <div>
+          <p class="roi-num orange">15&ndash;25%</p>
+          <p class="roi-desc">Typical GC profit markup on hard costs at this project scale &mdash; on top of all other fees</p>
+        </div>
+        <div>
+          <p class="roi-num blue">3%</p>
+          <p class="roi-desc">S&amp;P Year One markup on hard costs &mdash; covers essential operations only, no profit extraction</p>
+        </div>
+        <div>
+          <p class="roi-num green">Significant</p>
+          <p class="roi-desc">Savings on hard cost markup alone across Ganmi&rsquo;s project volume &mdash; before lease revenue is counted</p>
+        </div>
+        <div>
+          <p class="roi-num" style="color:#b8a7ff;">Year 1</p>
+          <p class="roi-desc">Point at which lease revenue recovered from faster build-outs alone can recover the full $300K investment</p>
+        </div>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card accent-orange">
+        <p class="stat-num">$0</p>
+        <p class="stat-label">Direct subcontractor liability for Ganmi &mdash; S&amp;P assumes all sub payment responsibility</p>
+      </div>
+      <div class="stat-card accent-blue">
+        <p class="stat-num">1</p>
+        <p class="stat-label">Point of contact for all construction needs. Zero contractor management by Ganmi.</p>
+      </div>
+      <div class="stat-card accent-dark">
+        <p class="stat-num">49%</p>
+        <p class="stat-label">Ganmi equity in S&amp;P &mdash; every project done builds the asset Ganmi already owns</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: INVOICE CHAIN -->
+  <div class="slide slide-tinted">
+    <p class="section-label">How the money flows</p>
+    <h2 class="slide-title">The three-step invoicing chain</h2>
+    <p class="slide-body">Ganmi never manages a subcontractor invoice. All fund flows run through S&amp;P&rsquo;s controlled accounting infrastructure, reported monthly by an independent third-party accountant.</p>
+    <div class="flow-row">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <p class="flow-label">Sub invoices S&amp;P</p>
+        <p class="flow-detail">Each trade contractor submits their invoice to S&amp;P. S&amp;P reviews and approves before any payment moves.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <p class="flow-label">S&amp;P invoices Ganmi</p>
+        <p class="flow-detail">S&amp;P issues one consolidated invoice to Ganmi: verified hard costs + 3% markup. No other charges without written approval.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <p class="flow-label">S&amp;P pays subs</p>
+        <p class="flow-detail">After Ganmi funds the invoice, S&amp;P distributes payment to all subs. Ganmi&rsquo;s obligation ends at Step 2.</p>
+      </div>
+    </div>
+    <div style="margin-top:1rem; padding:1rem 1.25rem; background:rgba(44,126,244,0.07); border-radius:var(--border-radius-md); border:0.5px solid rgba(44,126,244,0.2);">
+      <p style="font-size:13px; color:var(--sp-dark-blue); font-weight:500; margin-bottom:4px;"><i class="ti ti-shield-check" style="font-size:14px; vertical-align:-2px; margin-right:6px;" aria-hidden="true"></i>Financial transparency guarantee</p>
+      <p style="font-size:12px; color:var(--color-text-secondary); line-height:1.6;">Full books maintained in QuickBooks Online. An independent third-party accountant delivers monthly reports covering all hard costs, markup reconciliation, salary disbursements, and budget variances. Ganmi retains full audit rights at any time.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: EQUITY -->
+  <div class="slide slide-white">
+    <p class="section-label">Equity structure</p>
+    <h2 class="slide-title">Ganmi holds 49% &mdash; earned through project commitment</h2>
+    <p class="slide-body">All construction projects under Ganmi&rsquo;s portfolio are executed exclusively through S&amp;P Development Group. Equity vests as that commitment generates real, verified project value.</p>
+    <div class="equity-bar-wrap">
+      <div class="eq-seg" style="flex:25.5; background:var(--sp-navy);">
+        <span class="eq-pct">25.5%</span>
+        <span class="eq-label">Samuel Love</span>
+      </div>
+      <div class="eq-seg" style="flex:25.5; background:#2a3d6a;">
+        <span class="eq-pct">25.5%</span>
+        <span class="eq-label">Percy Mendoza</span>
+      </div>
+      <div class="eq-seg" style="flex:49; background:var(--sp-blue);">
+        <span class="eq-pct">49%</span>
+        <span class="eq-label">Ganmi Corp</span>
+      </div>
+    </div>
+    <div class="eq-legend">
+      <div class="eq-dot"><div class="dot" style="background:var(--sp-navy)"></div>Samuel Love &mdash; Co-Founder &amp; CEO</div>
+      <div class="eq-dot"><div class="dot" style="background:#2a3d6a"></div>Percy Mendoza &mdash; Co-Founder &amp; CEC</div>
+      <div class="eq-dot"><div class="dot" style="background:var(--sp-blue)"></div>Ganmi Corporation &mdash; Equity Partner (49% cap)</div>
+    </div>
+    <div style="margin-top:1.25rem; padding:1rem 1.25rem; background:var(--sp-navy); border-radius:var(--border-radius-lg);">
+      <p style="font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:8px;">Every Ganmi project builds Ganmi equity</p>
+      <p style="font-size:14px; color:#fff; line-height:1.7;">Every Ganmi construction project runs through S&amp;P. Every dollar of project volume that grows S&amp;P&rsquo;s value is a dollar that grows an asset Ganmi already owns 49% of. The investment compounds with every build.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: TIMELINE -->
+  <div class="slide slide-tinted">
+    <p class="section-label">Partnership evolution</p>
+    <h2 class="slide-title">How the relationship matures over time</h2>
+    <p class="slide-body">Year One is the investment phase &mdash; Ganmi funds S&amp;P&rsquo;s operational foundation. By Year Two and beyond, S&amp;P is a self-sustaining entity funding its own growth, and Ganmi transitions to a pure equity holder.</p>
+    <div class="timeline-wrap">
+      <div class="timeline-track">
+        <div class="tl-col">
+          <div class="tl-dot y1">Y1</div>
+          <div class="tl-card">
+            <p class="tl-year orange">Year One &mdash; Foundation</p>
+            <p class="tl-title">Ganmi funds S&amp;P&rsquo;s operational launch</p>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>$300K annual salary investment from Ganmi to S&amp;P</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>3% markup on all project hard costs</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>Exclusive project commitment from Ganmi portfolio</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>Monthly third-party financial reporting</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>Equity milestones begin vesting</span></div>
+          </div>
+        </div>
+        <div class="tl-col">
+          <div class="tl-dot y2">Y2</div>
+          <div class="tl-card">
+            <p class="tl-year blue">Year Two &mdash; Transition</p>
+            <p class="tl-title">S&amp;P becomes self-sustaining</p>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>S&amp;P funds its own salary from project margins</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>Markup adjusts to reflect S&amp;P&rsquo;s operating scale</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>Ganmi salary investment phases out</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>Oversight transitions to quarterly reporting</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>Additional equity milestones trigger</span></div>
+          </div>
+        </div>
+        <div class="tl-col">
+          <div class="tl-dot beyond">Y3+</div>
+          <div class="tl-card">
+            <p class="tl-year dark">Year Three &amp; Beyond &mdash; Scale</p>
+            <p class="tl-title">Ganmi as equity holder in a growing GC</p>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>S&amp;P fully self-funded &mdash; no salary contribution from Ganmi</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>Ganmi receives equity distributions proportional to 49% stake</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>S&amp;P grows beyond Ganmi projects &mdash; Ganmi benefits from all revenue</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>Annual review replaces ongoing oversight</span></div>
+            <div class="tl-item"><div class="tl-dot-sm"></div><span>Compounding equity value on every project delivered</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: CLOSING -->
+  <div class="slide slide-blue">
+    <p class="section-label light">Next steps</p>
+    <h2 class="slide-title light">Ready to move forward</h2>
+    <p class="slide-body light">Both parties execute the SAFE Agreement and Merger Proposal. All Ganmi construction projects are committed exclusively to S&amp;P Development Group. The partnership begins.</p>
+    <div class="closing-grid">
+      <div class="closing-card c1">
+        <p class="closing-num">SAFE</p>
+        <p class="closing-text">Agreement executed. Equity milestones and project commitment formalized in Addendum A.</p>
+      </div>
+      <div class="closing-card c2">
+        <p class="closing-num">3%</p>
+        <p class="closing-text">Hard cost markup in Year One &mdash; a fraction of the 15&ndash;25% traditional GC profit extraction.</p>
+      </div>
+      <div class="closing-card c3">
+        <p class="closing-num">49%</p>
+        <p class="closing-text">Ganmi&rsquo;s equity stake in S&amp;P &mdash; growing in value with every project completed.</p>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem; display:flex; align-items:center; justify-content:center; gap:2rem; flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <p style="font-size:13px; color:rgba(255,255,255,0.45); margin-bottom:2px;">S&amp;P Development Group</p>
+        <p style="font-size:14px; font-weight:500; color:#fff;">Samuel Love &amp; Percy Mendoza</p>
+        <p style="font-size:12px; color:rgba(255,255,255,0.35);">sam@spdevelopment.group</p>
+      </div>
+      <div style="width:1px; height:40px; background:rgba(255,255,255,0.15);"></div>
+      <div style="text-align:center;">
+        <p style="font-size:13px; color:rgba(255,255,255,0.45); margin-bottom:2px;">Ganmi Corporation</p>
+        <p style="font-size:14px; font-weight:500; color:#fff;">Eric Gan &mdash; Principal</p>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:11px; color:rgba(255,255,255,0.2); margin-top:1.5rem;">spdevelopment.group &mdash; Confidential &mdash; For Authorized Recipients Only &mdash; San Diego, California 2026</p>
+  </div>
+
+</div>
